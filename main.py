@@ -150,14 +150,14 @@ def reconcile(statement_df, amazon_df, date_tolerance_days=4):
         # Look for matching Amazon transaction amount within date tolerance
         potential_matches = amazon_df[
             ((amazon_df['amount'] - card_amt).abs() < 0.01)
-            & (amazon_df['transaction_date'] <= card_date)
-            & (amazon_df['transaction_date'] >= card_date - timedelta(days=date_tolerance_days))
+            & ((amazon_df['transaction_date'] - card_date).abs() <= timedelta(days=date_tolerance_days))
             & (~amazon_df.index.isin(matched_amazon_indices))
         ]
 
         if not potential_matches.empty:
             # Pick the closest date match
-            best_match = potential_matches.sort_values(by='transaction_date', ascending=False).iloc[0]
+            closest_match_idx = (potential_matches['transaction_date'] - card_date).abs().idxmin()
+            best_match = potential_matches.loc[closest_match_idx]
 
             results.append(
                 {
@@ -199,19 +199,19 @@ def reconcile(statement_df, amazon_df, date_tolerance_days=4):
         )
 
     # 4. Check for Amazon transactions never matched to statement rows
-    # unmatched_transactions = amazon_df[~amazon_df.index.isin(matched_amazon_indices)]
-    # for idx, tx_row in unmatched_transactions.iterrows():
-    #     results.append(
-    #         {
-    #             'Status': 'UNMATCHED_AMAZON_TRANSACTION',
-    #             'Card Date': 'N/A',
-    #             'Card Amount': 0.0,
-    #             'Amazon Order ID': tx_row['order_id'],
-    #             'Amazon Date': tx_row['transaction_date'].strftime('%Y-%m-%d'),
-    #             'Amazon Total': tx_row['amount'],
-    #             'Notes': 'Amazon transaction has no direct matching statement row',
-    #         }
-    #     )
+    unmatched_transactions = amazon_df[~amazon_df.index.isin(matched_amazon_indices)]
+    for _, tx_row in unmatched_transactions.iterrows():
+        results.append(
+            {
+                'Status': 'UNMATCHED_AMAZON_TRANSACTION',
+                'Card Date': 'N/A',
+                'Card Amount': 0.0,
+                'Amazon Order ID': tx_row['order_id'],
+                'Amazon Date': tx_row['transaction_date'].strftime('%Y-%m-%d'),
+                'Amazon Total': tx_row['amount'],
+                'Notes': 'Amazon transaction has no direct matching statement row',
+            }
+        )
 
     return pd.DataFrame(results, columns=REPORT_COLUMNS)
 
