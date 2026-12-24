@@ -39,7 +39,7 @@ The CSV is expected to include at least:
 ## Run
 
 ```bash
-uv run python main.py
+uv run amazon-reconciler
 ```
 
 By default, the script reads the most recently modified `*.csv` in the repo root, excluding `reconciliation_report.csv`.
@@ -47,7 +47,13 @@ By default, the script reads the most recently modified `*.csv` in the repo root
 To provide a specific statement file:
 
 ```bash
-uv run python main.py cc_statement.csv
+uv run amazon-reconciler cc_statement.csv
+```
+
+To see available options:
+
+```bash
+uv run amazon-reconciler --help
 ```
 
 ## Development
