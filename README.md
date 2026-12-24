@@ -49,3 +49,14 @@ To provide a specific statement file:
 ```bash
 uv run python main.py cc_statement.csv
 ```
+
+## Development
+
+Install the project and development tools with `uv sync`. Run the test suite,
+type checker, and linter with:
+
+```bash
+uv run pytest
+uv run ty check
+uv run ruff check
+```
