@@ -31,7 +31,7 @@ browser = [
 
 [[package]]
 name = "amazon-orders"
-version = "6.0.4"
+version = "6.0.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "amazon-auth" },
@@ -43,9 +43,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "requests" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ad/b5/5d4e427fe906ff50a4704356945a71dc25751c989b86b536d1c34465150d/amazon_orders-6.0.4.tar.gz", hash = "sha256:c0deb12253cbaa93aa12b9ebfcbe46857554bc38478cb808ecdba3def343125f", size = 80162, upload-time = "2026-12-20T20:05:08.972Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/25/69/013745b9ac4dceaecc75477d6449760cb2ee2b4d6c8ed7a6b49bb70c3130/amazon_orders-6.0.5.tar.gz", hash = "sha256:d48b7523fa19e8faf6734bcfec4c4773b94a7f40e298c036c55cc7afd478222d", size = 80858, upload-time = "2026-12-28T20:20:49.03Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/97/34/e723fe86da13d718fdc9efed1deb4aaec4db4ae59c5e0f2677f7a1ca46cc/amazon_orders-6.0.4-py3-none-any.whl", hash = "sha256:7af22c7ec36257f94e9762a7062a0c9e649e4a5bac73207f87bd27aa4a4b170c", size = 78774, upload-time = "2026-12-20T20:05:07.022Z" },
+    { url = "https://files.pythonhosted.org/packages/d3/3d/53f8d25fe7e31649aaad5977e4c219a33af5851a2f1788f39810ba4438c7/amazon_orders-6.0.5-py3-none-any.whl", hash = "sha256:4d80e976987ebf31f2c5e5833014b86a38fbc279c56309822144311d4d271bdc", size = 79983, upload-time = "2026-12-28T20:20:47.948Z" },
 ]
 
 [package.optional-dependencies]
@@ -71,7 +71,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "amazon-orders", extras = ["browser"], specifier = "==6.0.4" },
+    { name = "amazon-orders", extras = ["browser"], specifier = "==6.0.5" },
     { name = "pandas", specifier = "==3.1.2" },
 ]
 
